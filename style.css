@@ -1,0 +1,486 @@
+/* ===================================
+   ANNIVERSARY WEBSITE - PREMIUM DESIGN
+   Elegant, Luxury, Responsive
+   =================================== */
+
+/* ===================================
+   VARIABLES & RESET
+   =================================== */
+:root {
+    /* Luxury Color Palette */
+    --ivory: #FFFFF0;
+    --soft-rose: #F4E4E4;
+    --rose-gold: #B76E79;
+    --soft-gold: #D4AF37;
+    --light-gold: #F5E6D3;
+    --warm-cream: #FFF8F0;
+    --text-dark: #2C2C2C;
+    --text-light: #6B6B6B;
+    --pure-white: #FFFFFF;
+    
+    /* Gradients */
+    --gradient-luxury: linear-gradient(135deg, #FFFFF0 0%, #F4E4E4 50%, #F5E6D3 100%);
+    --gradient-glow: radial-gradient(circle, rgba(212,175,55,0.3) 0%, transparent 70%);
+    
+    /* Typography */
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-sans: 'Poppins', sans-serif;
+    
+    /* Spacing */
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px rgba(212, 175, 55, 0.15);
+    --shadow-glow: 0 0 30px rgba(212, 175, 55, 0.4);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-dark);
+    background: var(--ivory);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* ===================================
+   MUSIC TOGGLE BUTTON
+   =================================== */
+.music-toggle {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 1000;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--pure-white);
+    border: 2px solid var(--soft-gold);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    color: var(--soft-gold);
+}
+
+.music-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-glow);
+    background: var(--light-gold);
+}
+
+.music-toggle.playing .play-icon {
+    display: none;
+}
+
+.music-toggle.playing .pause-icon {
+    display: block !important;
+}
+
+.music-toggle.playing {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.7);
+    }
+}
+
+/* ===================================
+   FLOATING HEARTS ANIMATION
+   =================================== */
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0;
+    animation: float-hearts 12s linear infinite;
+    color: var(--rose-gold);
+}
+
+@keyframes float-hearts {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        bottom: 110%;
+        opacity: 0;
+        transform: translateX(50px) rotate(180deg);
+    }
+}
+
+/* ===================================
+   HERO SECTION - FULL SCREEN
+   =================================== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-luxury);
+    background-size: 200% 200%;
+    animation: gradientMove 20s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes gradientMove {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Subtle pattern overlay */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(183, 110, 121, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: var(--spacing-md);
+    max-width: 1000px;
+}
+
+/* Hero Title */
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 300;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 2px;
+}
+
+/* Couple Names - Large Cursive with Glow */
+.couple-names {
+    font-family: var(--font-script);
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 400;
+    color: var(--soft-gold);
+    margin: var(--spacing-md) 0;
+    display: block;
+    line-height: 1.2;
+    position: relative;
+}
+
+/* Glow Effect */
+.glow-text {
+    text-shadow: 
+        0 0 10px rgba(212, 175, 55, 0.4),
+        0 0 20px rgba(212, 175, 55, 0.3),
+        0 0 30px rgba(212, 175, 55, 0.2),
+        0 0 40px rgba(212, 175, 55, 0.1);
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        text-shadow: 
+            0 0 10px rgba(212, 175, 55, 0.4),
+            0 0 20px rgba(212, 175, 55, 0.3),
+            0 0 30px rgba(212, 175, 55, 0.2);
+    }
+    50% {
+        text-shadow: 
+            0 0 15px rgba(212, 175, 55, 0.6),
+            0 0 30px rgba(212, 175, 55, 0.4),
+            0 0 45px rgba(212, 175, 55, 0.3),
+            0 0 60px rgba(212, 175, 55, 0.2);
+    }
+}
+
+/* Hero Subtitle */
+.hero-subtitle {
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300;
+    color: var(--text-light);
+    margin-top: var(--spacing-md);
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+
+/* ===================================
+   ENTRANCE ANIMATIONS
+   =================================== */
+.fade-in {
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+.slide-in {
+    animation: slideIn 2s ease-out 0.5s forwards;
+    opacity: 0;
+}
+
+.fade-in-delay {
+    animation: fadeIn 2s ease-out 1s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ===================================
+   WISH SECTION - CLEAN & ELEGANT
+   =================================== */
+.wish-section {
+    padding: var(--spacing-xl) 0;
+    background: var(--pure-white);
+    position: relative;
+}
+
+.wish-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--soft-gold), transparent);
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.wish-content {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease-out;
+}
+
+.wish-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.wish-text {
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: var(--text-dark);
+    line-height: 2;
+    margin-bottom: var(--spacing-md);
+    font-weight: 300;
+}
+
+.wish-signature {
+    margin-top: var(--spacing-lg);
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--text-light);
+    line-height: 2;
+    font-style: italic;
+}
+
+.signature-names {
+    display: block;
+    font-family: var(--font-script);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--soft-gold);
+    margin-top: var(--spacing-sm);
+    font-style: normal;
+}
+
+/* ===================================
+   SCROLL ANIMATIONS
+   =================================== */
+.fade-in-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease-out;
+}
+
+.fade-in-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+    
+    .music-toggle {
+        width: 50px;
+        height: 50px;
+        top: 20px;
+        right: 20px;
+    }
+    
+    .hero {
+        min-height: 100vh;
+        padding: var(--spacing-md);
+    }
+    
+    .hero-title {
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .couple-names {
+        margin: var(--spacing-sm) 0;
+    }
+    
+    .wish-section {
+        padding: var(--spacing-lg) 0;
+    }
+    
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+    
+    .music-toggle {
+        width: 45px;
+        height: 45px;
+        top: 15px;
+        right: 15px;
+    }
+    
+    .music-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .hero-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .wish-text {
+        line-height: 1.9;
+    }
+}
+
+/* Large Screens */
+@media (min-width: 1600px) {
+    html {
+        font-size: 18px;
+    }
+}
+
+/* ===================================
+   SMOOTH HOVER EFFECTS
+   =================================== */
+.music-toggle,
+.wish-content {
+    will-change: transform;
+}
+
+/* ===================================
+   ACCESSIBILITY
+   =================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus visible for keyboard navigation */
+.music-toggle:focus-visible {
+    outline: 3px solid var(--soft-gold);
+    outline-offset: 4px;
+}
+
+/* ===================================
+   PERFORMANCE OPTIMIZATION
+   =================================== */
+.hero,
+.wish-section {
+    will-change: opacity;
+}
+
+/* Prevent layout shift */
+.hero-title,
+.couple-names,
+.hero-subtitle {
+    contain: layout;
+}
